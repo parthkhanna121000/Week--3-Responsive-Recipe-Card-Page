@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Responsive Recipe Cards</title>
+    <style>
+      :root {
+        --primary-color: #ff7043;
+        --secondary-color: #333;
+        --bg-color: #fafafa;
+        --card-bg: #fff;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --radius: 12px;
+        --transition: 0.3s ease;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: var(--bg-color);
+        color: var(--secondary-color);
+        line-height: 1.6;
+      }
+      .main-heading {
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #ffffff; /* soft red for food theme */
+  margin: 30px 0;
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  position: relative;
+}
+
+/* underline effect */
+.main-heading::after {
+  content: "";
+  width: 80px;
+  height: 4px;
+  background: #ff9f43; /* accent orange */
+  display: block;
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* subtle animation */
+.main-heading {
+  animation: fadeInDown 0.8s ease;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+      header {
+        text-align: center;
+        padding: 2rem 1rem;
+        background: var(--primary-color);
+        color: #fff;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 2rem;
+      }
+
+      /* Filter */
+      .filter {
+        text-align: center;
+        margin: 1rem;
+      }
+      .filter select {
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+        border-radius: var(--radius);
+        border: 1px solid #ccc;
+      }
+
+      .container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        padding: 2rem;
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      .card {
+        background: var(--card-bg);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: var(--transition);
+      }
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+      }
+      .card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        transition: var(--transition);
+      }
+      .card:hover img {
+        transform: scale(1.05);
+      }
+      .card-content {
+        padding: 1.2rem;
+      }
+      .card h2 {
+        margin: 0 0 0.5rem;
+        color: var(--primary-color);
+      }
+      .card p {
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+      }
+
+      h3 {
+        margin-top: 1rem;
+        font-size: 1.1rem;
+        color: var(--secondary-color);
+      }
+      ul,
+      ol {
+        padding-left: 1.2rem;
+        margin: 0;
+      }
+
+      /* Toggle button */
+      .toggle-btn {
+        display: inline-block;
+        margin-top: 0.8rem;
+        padding: 0.4rem 0.8rem;
+        border: none;
+        background: var(--primary-color);
+        color: #fff;
+        border-radius: var(--radius);
+        cursor: pointer;
+        transition: var(--transition);
+      }
+      .toggle-btn:hover {
+        background: #e55a2a;
+      }
+
+      /* Rating Stars */
+      .stars {
+        display: flex;
+        gap: 5px;
+        font-size: 1.2rem;
+        margin-top: 0.8rem;
+        cursor: pointer;
+        color: #ccc;
+      }
+      .stars .active {
+        color: gold;
+      }
+
+      @media (max-width: 600px) {
+        header h1 {
+          font-size: 1.5rem;
+        }
+        .card img {
+          height: 180px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+     <h1 class="main-heading">Delicious Recipes</h1>
+
+      <p>Explore tasty recipes with ingredients & step-by-step instructions</p>
+    </header>
+
+    <!-- Cuisine Filter -->
+    <div class="filter">
+      <label for="cuisine">Filter by Cuisine: </label>
+      <select id="cuisine">
+        <option value="all">All</option>
+        <option value="italian">Italian</option>
+        <option value="mediterranean">Mediterranean</option>
+        <option value="dessert">Dessert</option>
+        <option value="indian">Indian</option>
+        <option value="mexican">Mexican</option>
+        <option value="japanese">Japanese</option>
+      </select>
+    </div>
+
+    <!-- Recipe Cards -->
+    <div class="container">
+      <!-- Card 1 -->
+      <div class="card" data-cuisine="italian">
+        <img
+          src="https://www.twopeasandtheirpod.com/wp-content/uploads/2023/01/Spaghetti-Carbonara168766.jpg"
+          alt="Spaghetti Carbonara"
+        />
+        <div class="card-content">
+          <h2>Spaghetti Carbonara</h2>
+          <p>
+            A classic Italian pasta dish with creamy sauce and crispy pancetta.
+          </p>
+
+          <div class="details">
+            <h3>Ingredients:</h3>
+            <ul>
+              <li>200g Spaghetti</li>
+              <li>100g Pancetta</li>
+              <li>2 Eggs</li>
+              <li>50g Parmesan</li>
+              <li>Salt & Pepper</li>
+            </ul>
+            <h3>Preparation:</h3>
+            <ol>
+              <li>Boil pasta until al dente.</li>
+              <li>Cook pancetta until crispy.</li>
+              <li>Whisk eggs with Parmesan.</li>
+              <li>Mix everything together off heat.</li>
+              <li>Serve hot with black pepper.</li>
+            </ol>
+          </div>
+
+          <button class="toggle-btn">Show Less</button>
+          <div class="stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span
+            ><span>★</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card" data-cuisine="mediterranean">
+        <img
+          src="https://www.cookingclassy.com/wp-content/uploads/2018/02/greek-salad-1.jpg"
+          alt="Greek Salad"
+        />
+        <div class="card-content">
+          <h2>Greek Salad</h2>
+          <p>
+            A refreshing Mediterranean salad with veggies, olives, and feta
+            cheese.
+          </p>
+
+          <div class="details">
+            <h3>Ingredients:</h3>
+            <ul>
+              <li>Tomatoes</li>
+              <li>Cucumber</li>
+              <li>Red Onion</li>
+              <li>Olives</li>
+              <li>Feta Cheese</li>
+            </ul>
+            <h3>Preparation:</h3>
+            <ol>
+              <li>Chop vegetables evenly.</li>
+              <li>Add olives and feta cubes.</li>
+              <li>Drizzle olive oil & lemon juice.</li>
+              <li>Season with salt & oregano.</li>
+              <li>Mix gently & serve fresh.</li>
+            </ol>
+          </div>
+
+          <button class="toggle-btn">Show Less</button>
+          <div class="stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span
+            ><span>★</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card" data-cuisine="dessert">
+        <img
+          src="https://www.recipetineats.com/wp-content/uploads/2020/03/Brownies_0-SQ.jpg"
+          alt="Chocolate Brownies"
+        />
+        <div class="card-content">
+          <h2>Chocolate Brownies</h2>
+          <p>Rich, fudgy brownies that melt in your mouth.</p>
+
+          <div class="details">
+            <h3>Ingredients:</h3>
+            <ul>
+              <li>200g Dark Chocolate</li>
+              <li>150g Butter</li>
+              <li>3 Eggs</li>
+              <li>200g Sugar</li>
+              <li>100g Flour</li>
+            </ul>
+            <h3>Preparation:</h3>
+            <ol>
+              <li>Melt chocolate and butter.</li>
+              <li>Whisk eggs with sugar.</li>
+              <li>Mix in chocolate mixture.</li>
+              <li>Fold in flour gently.</li>
+              <li>Bake at 180°C for 25 mins.</li>
+            </ol>
+          </div>
+
+          <button class="toggle-btn">Show Less</button>
+          <div class="stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span
+            ><span>★</span>
+          </div>
+        </div>
+      </div>
+       <!-- Card 4 -->
+    <div class="card" data-cuisine="indian">
+      <img src="https://www.vegrecipesofindia.com/wp-content/uploads/2020/01/paneer-butter-masala-4.jpg" alt="Indian Chicken Curry">
+      <div class="card-content">
+        <h2>Paneer Butter Masala</h2>
+        <p>A rich and creamy North Indian curry made with paneer, butter, and aromatic spices.</p>
+        
+        <div class="details">
+          <h3>Ingredients:</h3>
+          <ul>
+          <li>200g Paneer (cottage cheese)</li>
+    <li>2 Onions</li>
+    <li>3 Tomatoes</li>
+    <li>Garlic & Ginger</li>
+    <li>Butter & Fresh Cream</li>
+    <li>Indian Spices (garam masala, chili powder, turmeric)</li>
+          </ul>
+          <h3>Preparation:</h3>
+          <ol>
+             <li>Sauté onions, garlic, and ginger in butter.</li>
+    <li>Add tomatoes and spices, cook until soft.</li>
+    <li>Blend into a smooth gravy.</li>
+    <li>Add paneer cubes and simmer with cream.</li>
+    <li>Serve hot with naan or rice.</li>
+          </ol>
+        </div>
+        
+        <button class="toggle-btn">Show Less</button>
+        <div class="stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="card" data-cuisine="mexican">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.pelK9k5ccm6GNDcM6fEozQHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Mexican Tacos">
+      <div class="card-content">
+        <h2>Mexican Tacos</h2>
+        <p>Soft tortillas filled with seasoned meat, veggies, and toppings.</p>
+        
+        <div class="details">
+          <h3>Ingredients:</h3>
+          <ul>
+            <li>Tortillas</li>
+            <li>Beef/Chicken</li>
+            <li>Onion & Tomato</li>
+            <li>Cheese</li>
+            <li>Salsa</li>
+          </ul>
+          <h3>Preparation:</h3>
+          <ol>
+            <li>Cook seasoned meat.</li>
+            <li>Warm tortillas.</li>
+            <li>Assemble with veggies & cheese.</li>
+            <li>Add salsa or guacamole.</li>
+            <li>Serve hot.</li>
+          </ol>
+        </div>
+        
+        <button class="toggle-btn">Show Less</button>
+        <div class="stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="card" data-cuisine="japanese">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.UdrvVsY_bSIBmD07UAsTngHaE6?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Sushi Rolls">
+      <div class="card-content">
+        <h2>Sushi Rolls</h2>
+        <p>Japanese rice rolls with fish, veggies, and seaweed.</p>
+        
+        <div class="details">
+          <h3>Ingredients:</h3>
+          <ul>
+            <li>Sushi Rice</li>
+            <li>Nori Sheets</li>
+            <li>Fish or Veggies</li>
+            <li>Soy Sauce</li>
+            <li>Wasabi</li>
+          </ul>
+          <h3>Preparation:</h3>
+          <ol>
+            <li>Cook sushi rice.</li>
+            <li>Spread rice on nori.</li>
+            <li>Add filling & roll tightly.</li>
+            <li>Cut into pieces.</li>
+            <li>Serve with soy sauce.</li>
+          </ol>
+        </div>
+        
+        <button class="toggle-btn">Show Less</button>
+        <div class="stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+    </div>
+
+
+    
+    <!-- JavaScript -->
+    <script>
+      // ---------- Cuisine Filter ----------
+      const cuisineSelect = document.getElementById("cuisine");
+      const cards = document.querySelectorAll(".card");
+
+      cuisineSelect.addEventListener("change", () => {
+        const selected = cuisineSelect.value;
+        cards.forEach((card) => {
+          card.style.display =
+            selected === "all" || card.dataset.cuisine === selected
+              ? "block"
+              : "none";
+        });
+      });
+
+      // ---------- Show More / Show Less ----------
+      const toggleButtons = document.querySelectorAll(".toggle-btn");
+      toggleButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const details = btn.previousElementSibling;
+          if (details.style.display === "none") {
+            details.style.display = "block";
+            btn.textContent = "Show Less";
+          } else {
+            details.style.display = "none";
+            btn.textContent = "Show More";
+          }
+        });
+      });
+
+      // ---------- Rating Stars ----------
+      const allStars = document.querySelectorAll(".stars");
+      allStars.forEach((starContainer) => {
+        const stars = starContainer.querySelectorAll("span");
+        stars.forEach((star, index) => {
+          star.addEventListener("click", () => {
+            stars.forEach((s, i) => {
+              s.classList.toggle("active", i <= index);
+            });
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
